@@ -570,7 +570,7 @@ export function Guard({ role, children }: { role: 'BUYER' | 'SHOP_OWNER' | 'ADMI
   return <>{children}</>;
 }
 
-export function SideLayout({ title, links, children }: { title: string; links: [string, string][]; children: React.ReactNode }) {
+export function SideLayout({ title, links, children, footer }: { title: string; links: [string, string][]; children: React.ReactNode; footer?: React.ReactNode }) {
   const path = usePathname();
   return (
     <div className="container grid gap-6 py-8 md:grid-cols-[230px_1fr]">
@@ -593,6 +593,7 @@ export function SideLayout({ title, links, children }: { title: string; links: [
             );
           })}
         </nav>
+        {footer}
       </aside>
       <main className="min-w-0">{children}</main>
     </div>
