@@ -151,12 +151,15 @@ export function Header() {
         <div className="container py-3">
           {/* Main row: Logo, Search, User actions */}
           <div className="flex items-center gap-4 lg:gap-8">
-            <Link href="/" aria-label="Darpana Cosmetics home" className="shrink-0 flex flex-col group">
-              <span className="font-serif text-xl sm:text-2xl md:text-3xl font-extrabold tracking-[0.16em] sm:tracking-[0.22em] text-[#5C0F2E] leading-none group-hover:text-[#630D2B] transition-colors">
-                DARPANA
-              </span>
-              <span className="font-serif text-[10px] sm:text-[11px] md:text-xs tracking-[0.14em] text-[#8C2449] font-normal leading-tight mt-0.5">
-                Cosmetics
+            <Link href="/" aria-label="Darpana Cosmetics home" className="shrink-0 flex items-center gap-2 sm:gap-2.5 group">
+              <img src="/logo.jpg" alt="Darpana logo" width={48} height={48} className="h-9 sm:h-11 w-auto object-contain mix-blend-multiply" />
+              <span className="flex flex-col">
+                <span className="font-serif text-lg sm:text-2xl md:text-3xl font-extrabold tracking-[0.14em] sm:tracking-[0.22em] text-[#5C0F2E] leading-none group-hover:text-[#630D2B] transition-colors">
+                  DARPANA
+                </span>
+                <span className="font-serif text-[10px] sm:text-[11px] md:text-xs tracking-[0.14em] text-[#8C2449] font-normal leading-tight mt-0.5">
+                  Cosmetics
+                </span>
               </span>
             </Link>
 
@@ -313,6 +316,7 @@ export function Header() {
             {navLink('/about', 'ABOUT')}
             {navLink('/beauty-tips', 'BEAUTY TIPS')}
             {navLink('/allergen-guard', 'ALLERGEN GUARD')}
+            {navLink('/makeup-suggester', 'MAKEUP STUDIO')}
           </nav>
         </div>
 
@@ -340,6 +344,9 @@ export function Header() {
                 </Link>
                 <Link href="/allergen-guard" className="btn-primary btn-sm text-center !bg-[#5C0F2E]">
                   Allergen Guard
+                </Link>
+                <Link href="/makeup-suggester" className="block py-2 text-sm text-[#5C0F2E] font-medium">
+                  Makeup Studio (AI)
                 </Link>
                 <Link href="/shade-finder" className="btn-ghost btn-sm text-center">
                   Shade Finder
@@ -417,12 +424,15 @@ export function Footer() {
         <div className="grid gap-8 sm:gap-10 sm:grid-cols-2 lg:grid-cols-5">
           {/* Col 1: Brand & Newsletter */}
           <div className="sm:col-span-2 lg:col-span-1 space-y-4">
-            <Link href="/" className="inline-flex flex-col">
-              <span className="font-serif text-2xl font-extrabold tracking-[0.22em] text-[#5C0F2E] leading-none">
-                DARPANA
-              </span>
-              <span className="font-serif text-xs tracking-[0.14em] text-[#8C2449] font-normal leading-tight mt-0.5">
-                Cosmetics
+            <Link href="/" className="inline-flex items-center gap-2.5">
+              <img src="/logo.jpg" alt="Darpana logo" width={48} height={48} className="h-11 w-auto object-contain mix-blend-multiply" />
+              <span className="flex flex-col">
+                <span className="font-serif text-2xl font-extrabold tracking-[0.22em] text-[#5C0F2E] leading-none">
+                  DARPANA
+                </span>
+                <span className="font-serif text-xs tracking-[0.14em] text-[#8C2449] font-normal leading-tight mt-0.5">
+                  Cosmetics
+                </span>
               </span>
             </Link>
             <p className="text-xs text-[#7A646E] leading-relaxed">
@@ -470,6 +480,7 @@ export function Footer() {
             <h3 className="mb-3 font-serif text-sm font-bold text-[#3A0A1F] tracking-wide">Diagnostic Tools</h3>
             <ul className="space-y-2 text-xs text-[#7A646E]">
               <li><Link href="/allergen-guard" className="hover:text-[#630D2B] transition-colors font-medium text-[#5C0F2E]">Allergen Guard Scanner</Link></li>
+              <li><Link href="/makeup-suggester" className="hover:text-[#630D2B] transition-colors font-medium text-[#5C0F2E]">AI Makeup Studio</Link></li>
               <li><Link href="/account/skin-profile" className="hover:text-[#630D2B] transition-colors">Skin Profile Diagnostic</Link></li>
               <li><Link href="/shade-finder" className="hover:text-[#630D2B] transition-colors">Digital Shade Mirror</Link></li>
               <li><Link href="/beauty-tips" className="hover:text-[#630D2B] transition-colors">Beauty Tips & Daily Wisdom</Link></li>

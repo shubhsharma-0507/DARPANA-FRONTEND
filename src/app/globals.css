@@ -34,7 +34,7 @@
   .btn-plum { @apply btn bg-plum text-white hover:bg-burgundy shadow-sm; }
   .btn-ghost { @apply btn border border-[#D9C4CA] bg-white/80 text-ink hover:border-plum hover:text-plum; }
   .btn-sm { @apply min-h-[36px] px-3.5 sm:px-4 py-1.5 text-xs; }
-  .input { @apply min-h-[42px] w-full rounded-xl border border-line bg-white px-3.5 py-2 text-sm placeholder:text-muted/70 focus:border-plum focus:outline-none focus:ring-1 focus:ring-plum/20; }
+  .input { @apply min-h-[44px] min-w-0 w-full rounded-xl border border-line bg-white px-3.5 py-2 text-base sm:text-sm placeholder:text-muted/70 focus:border-plum focus:outline-none focus:ring-1 focus:ring-plum/20; }
   .card { @apply rounded-2xl border border-line bg-white shadow-card; }
   .navlink { @apply whitespace-nowrap px-3 py-1.5 text-[13px] font-semibold tracking-wider text-ink/90 transition-colors hover:text-coral; }
   .iconbtn { @apply flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full text-ink transition-colors hover:bg-blush-soft hover:text-coral touch-manipulation; }
