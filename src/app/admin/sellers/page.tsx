@@ -12,12 +12,14 @@ export default function Sellers() {
   const [comment, setComment] = useState('');
   const [pct, setPct] = useState('');
   const [docUrl, setDocUrl] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
 
   async function decide(decision: string) {
     if (pct !== '' && (Number(pct) < 0 || Number(pct) > 100 || Number.isNaN(Number(pct)))) {
       toast('Commission override must be between 0 and 100%', 'bad');
       return;
     }
+    setBusy(true);
     try {
       await api(`/admin/sellers/${s._id}/decision`, {
         body: {
@@ -33,6 +35,8 @@ export default function Sellers() {
       reload();
     } catch (e) {
       toast(errMsg(e), 'bad');
+    } finally {
+      setBusy(false);
     }
   }
 
@@ -164,16 +168,16 @@ export default function Sellers() {
               <textarea className="input min-h-20" value={comment} onChange={(e) => setComment(e.target.value)} />
             </div>
             <div className="flex flex-wrap gap-2">
-              <button className="btn-primary btn-sm" disabled={!s.kycComplete} onClick={() => decide('approved')}>
-                Approve
+              <button className="btn-primary btn-sm" disabled={busy || !s.kycComplete} onClick={() => decide('approved')}>
+                {busy ? 'Saving…' : 'Approve'}
               </button>
-              <button className="btn-ghost btn-sm" onClick={() => decide('under_review')}>
+              <button className="btn-ghost btn-sm" disabled={busy} onClick={() => decide('under_review')}>
                 Mark under review
               </button>
-              <button className="btn-ghost btn-sm" onClick={() => decide('rejected')}>
+              <button className="btn-ghost btn-sm" disabled={busy} onClick={() => decide('rejected')}>
                 Reject
               </button>
-              <button className="btn-ghost btn-sm text-bad" onClick={() => decide('suspended')}>
+              <button className="btn-ghost btn-sm text-bad" disabled={busy} onClick={() => decide('suspended')}>
                 Suspend
               </button>
             </div>
