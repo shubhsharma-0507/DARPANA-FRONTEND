@@ -73,9 +73,12 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
 export function Modal({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: string; children: React.ReactNode }) {
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-40 flex items-end justify-center bg-ink/40 p-0 sm:items-center sm:p-4" onClick={onClose}>
-      <div role="dialog" aria-modal="true" aria-label={title} className="card max-h-[90vh] w-full overflow-auto rounded-b-none p-6 sm:max-w-lg sm:rounded-b-card" onClick={(e) => e.stopPropagation()}>
-        <div className="mb-4 flex items-center justify-between"><h3>{title}</h3><button className="btn-ghost btn-sm" onClick={onClose} aria-label="Close">Close</button></div>
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/40 p-0 sm:items-center sm:p-4" onClick={onClose}>
+      <div role="dialog" aria-modal="true" aria-label={title} className="card max-h-[92dvh] w-full overflow-auto rounded-b-none p-4 sm:p-6 sm:max-w-lg sm:rounded-b-card" onClick={(e) => e.stopPropagation()}>
+        <div className="sticky top-0 z-10 -mx-4 -mt-4 mb-4 flex items-center justify-between border-b border-line bg-white px-4 py-3 sm:-mx-6 sm:-mt-6 sm:px-6">
+          <h3 className="truncate pr-2">{title}</h3>
+          <button className="btn-ghost btn-sm shrink-0" onClick={onClose} aria-label="Close">Close</button>
+        </div>
         {children}
       </div>
     </div>

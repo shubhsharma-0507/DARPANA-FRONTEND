@@ -13,16 +13,16 @@ export const metadata: Metadata = {
   description: 'A curated digital sanctuary bridging dermatological rigor, ingredient authenticity, and high-fashion cosmetic discernment.',
   icons: { icon: '/favicon.ico' },
 };
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#50061C' };
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#50061C' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className="bg-ivory text-ink selection:bg-rose/20 selection:text-plum">
+      <body className="bg-ivory text-ink selection:bg-rose/20 selection:text-plum overflow-x-hidden">
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:p-2">Skip to content</a>
         <AuthProvider><ToastProvider>
           <Header />
-          <div id="main" className="min-h-[60vh]">{children}</div>
+          <div id="main" className="min-h-[60dvh] w-full overflow-x-hidden">{children}</div>
           <Footer />
         </ToastProvider></AuthProvider>
       </body>

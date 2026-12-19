@@ -584,10 +584,10 @@ export function Guard({ role, children }: { role: 'BUYER' | 'SHOP_OWNER' | 'ADMI
 export function SideLayout({ title, links, children, footer }: { title: string; links: [string, string][]; children: React.ReactNode; footer?: React.ReactNode }) {
   const path = usePathname();
   return (
-    <div className="container grid gap-6 py-8 md:grid-cols-[230px_1fr]">
-      <aside>
+    <div className="container grid gap-6 py-6 sm:py-8 md:grid-cols-[230px_1fr] min-w-0">
+      <aside className="min-w-0">
         <h2 className="mb-3 text-xl font-serif text-[#3A0A1F]">{title}</h2>
-        <nav aria-label={title} className="flex gap-1 overflow-x-auto md:flex-col">
+        <nav aria-label={title} className="flex gap-1.5 overflow-x-auto pb-2 md:flex-col md:pb-0">
           {links.map(([href, label]) => {
             const active = path === href || (href.split('/').length > 2 && path.startsWith(href));
             return (
